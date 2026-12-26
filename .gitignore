@@ -1,0 +1,11 @@
+node_modules/
+.pnpm-store/
+dist/
+dist-electron/
+release/
+docs/
+assets/bin/*.exe
+*.log
+*.tmp
+.DS_Store
+Thumbs.db

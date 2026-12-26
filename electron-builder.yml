@@ -1,0 +1,46 @@
+appId: tech.jiujiu.jiurecorder
+productName: 啾录屏
+copyright: Copyright © 2026 广西啾啾科技团队
+
+directories:
+  output: release
+  buildResources: assets/icon
+
+files:
+  - dist/**/*
+  - dist-electron/**/*
+  - package.json
+  - '!**/*.map'
+  - '!**/*.md'
+
+extraResources:
+  - from: assets/bin/ffmpeg.exe
+    to: bin/ffmpeg.exe
+  - from: assets/icon/app.ico
+    to: icon.ico
+  - from: assets/icon/app.png
+    to: icon.png
+
+asar: true
+compression: maximum
+
+win:
+  target:
+    - target: nsis
+      arch:
+        - x64
+  icon: assets/icon/app.ico
+
+nsis:
+  oneClick: false
+  perMachine: false
+  allowElevation: true
+  allowToChangeInstallationDirectory: true
+  createDesktopShortcut: true
+  createStartMenuShortcut: true
+  shortcutName: 啾录屏
+  deleteAppDataOnUninstall: false
+  installerIcon: assets/icon/app.ico
+  uninstallerIcon: assets/icon/app.ico
+  installerHeaderIcon: assets/icon/app.ico
+  artifactName: JiuluRecorder-${version}-setup.${ext}
