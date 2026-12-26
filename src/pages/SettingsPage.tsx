@@ -8,6 +8,7 @@ import Panel from '../components/Panel';
 import SegGroup from '../components/SegGroup';
 import Switch from '../components/Switch';
 import { toast } from '../components/Toast';
+import ContactAuthor from '../components/ContactAuthor';
 
 export interface SettingsPageProps {
   settings: Settings;
@@ -229,6 +230,39 @@ export default function SettingsPage({ settings, caps, hotkeys, onPatch, onReloa
 
       <div className="page-scroll">
         <div className="settings-grid">
+          <Panel title="外观" className="span-2" extra={<span className="panel-sub">即时生效</span>}>
+            <div className="theme-picker" role="radiogroup" aria-label="界面主题">
+              {([
+                { key: 'light' as const, name: '浅色', desc: '明亮清爽，适合白天使用' },
+                { key: 'dark' as const, name: '深色', desc: '深色底，夜间更护眼' },
+              ]).map((opt) => (
+                <button
+                  key={opt.key}
+                  type="button"
+                  role="radio"
+                  aria-checked={settings.theme === opt.key}
+                  className={`theme-option${settings.theme === opt.key ? ' is-on' : ''}`}
+                  onClick={() => {
+                    onPatch({ theme: opt.key });
+                    toast(`已切换为${opt.name}主题`, 'success');
+                  }}
+                >
+                  <span className={`theme-preview ${opt.key}`} aria-hidden="true">
+                    <i className="theme-preview-side" />
+                    <i className="theme-preview-bar" />
+                    <i className="theme-preview-line" />
+                    <i className="theme-preview-line short" />
+                  </span>
+                  <span className="theme-option-text">
+                    <b>{opt.name}</b>
+                    <small>{opt.desc}</small>
+                  </span>
+                </button>
+              ))}
+            </div>
+            <div className="field-hint">主题立即生效并保存到本地设置，下次打开继续沿用。</div>
+          </Panel>
+
           <Panel title="画质与开始" extra={<span className="panel-sub num">{preset.desc}</span>}>
             <div className="field">
               <span className="field-label">画质预设</span>
@@ -490,6 +524,16 @@ export default function SettingsPage({ settings, caps, hotkeys, onPatch, onReloa
                 </div>
               </div>
             )}
+          </Panel>
+
+          <Panel title="开发者" className="span-2">
+            <div className="developer-row">
+              <div className="developer-info">
+                <div className="developer-name">广西啾啾科技团队</div>
+                <div className="field-hint">开发者声明：本软件由广西啾啾科技团队开发。遇到问题、反馈建议或合作交流，欢迎联系作者。</div>
+              </div>
+              <ContactAuthor />
+            </div>
           </Panel>
         </div>
       </div>

@@ -11,19 +11,18 @@ import Button from './components/Button';
 import Titlebar from './components/Titlebar';
 import type { WindowAction } from './components/Titlebar';
 import { ToastHost, toast } from './components/Toast';
-import { AboutIcon, FailIcon, LibraryIcon, RecordIcon, SettingsIcon } from './lib/icons';
+import { FailIcon, LibraryIcon, RecordIcon, SettingsIcon } from './lib/icons';
 import RecordPage from './pages/RecordPage';
 import LibraryPage from './pages/LibraryPage';
 import SettingsPage from './pages/SettingsPage';
-import AboutPage from './pages/AboutPage';
+import ContactAuthor from './components/ContactAuthor';
 
-type TabKey = 'record' | 'library' | 'settings' | 'about';
+type TabKey = 'record' | 'library' | 'settings';
 
 const TABS: Array<{ key: TabKey; label: string; icon: ReactNode }> = [
   { key: 'record', label: '录制', icon: <RecordIcon /> },
   { key: 'library', label: '素材库', icon: <LibraryIcon /> },
   { key: 'settings', label: '设置', icon: <SettingsIcon /> },
-  { key: 'about', label: '关于', icon: <AboutIcon /> },
 ];
 
 interface BoundaryState {
@@ -69,6 +68,11 @@ export default function App() {
   const [ready, setReady] = useState(false);
   const settingsRef = useRef(settings);
   settingsRef.current = settings;
+
+  /** 主题切换：浅色 / 深色，跟随设置即时生效 */
+  useEffect(() => {
+    document.documentElement.dataset.theme = settings.theme === 'dark' ? 'dark' : 'light';
+  }, [settings.theme]);
 
   const loadCaps = useCallback(async () => {
     try {
@@ -177,6 +181,7 @@ export default function App() {
               <span className="nav-text">{item.label}</span>
             </button>
           ))}
+          <ContactAuthor mode="nav" />
           <div className="nav-foot">
             <span className={`dot${ready ? ' is-ok' : ' is-bad'}`} title={ready ? 'IPC 正常' : 'IPC 未就绪'} />
           </div>
@@ -192,9 +197,6 @@ export default function App() {
             </div>
             <div className="pane" data-active={tab === 'settings'}>
               <SettingsPage settings={settings} caps={caps} hotkeys={hotkeys} onPatch={patchSettings} onReloadCaps={() => void loadCaps()} />
-            </div>
-            <div className="pane" data-active={tab === 'about'}>
-              <AboutPage caps={caps} />
             </div>
           </PaneBoundary>
         </main>

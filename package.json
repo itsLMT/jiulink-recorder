@@ -1,7 +1,7 @@
 {
   "name": "jiulink-recorder",
   "productName": "啾录屏",
-  "version": "1.1.1",
+  "version": "1.1.2",
   "private": true,
   "description": "啾录屏 Windows 桌面端 — 屏幕 / 窗口 / 区域录制，原生 MP4（H.264 + AAC），系统声音与麦克风、摄像头画中画、悬浮控制条、自定义快捷键与素材库",
   "author": "广西啾啾科技团队 <hi@jiujiu.tech>",

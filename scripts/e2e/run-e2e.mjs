@@ -241,7 +241,7 @@ async function main1() {
 
   const caps = await evalIn(main, 'window.jiurec.getCapabilities()');
   log('  capabilities:', JSON.stringify({ version: caps.version, hotkeys: caps.hotkeys, ffmpeg: !!caps.ffmpeg }));
-  assert.equal(caps.version, '1.1.1');
+  assert.equal(caps.version, '1.1.2');
   assert.equal(caps.hotkeys.toggle.accelerator, 'F9');
   assert.equal(caps.hotkeys.pause.accelerator, 'F10');
   assert.ok(caps.hotkeys.toggle.registered && caps.hotkeys.pause.registered, 'F9/F10 应已注册');
@@ -611,7 +611,7 @@ async function main1() {
   await shot(main, 'library-after-restart-light');
   log(`✓ 重启后素材库仍展示 ${remain} 条记录（含缩略图），快捷键恢复默认 F9 / F10 已生效`);
 
-  // 设置页（关闭定时，便于默认可视状态）与关于页截图
+  // 设置页（关闭定时，便于默认可视状态）与外观主题截图
   await evalIn(main, `window.jiurec.setSettings({ scheduleEnabled: false })`);
   await main.send('Page.reload');
   await sleep(1000);
@@ -622,10 +622,11 @@ async function main1() {
   await waitFor(async () => (await text(main, '.pane[data-active="true"] .page-title')) === '设置', 5000, '设置页');
   await sleep(300);
   await shot(main, 'settings-light-final');
-  assert.equal(await clickNav('关于'), 'ok');
-  await waitFor(async () => (await text(main, '.pane[data-active="true"] .about-name')) === '啾录屏', 5000, '关于页');
+  await waitFor(async () => (await count(main, '.theme-option')) === 2, 5000, '外观主题选项');
+  const developerRow = await text(main, '.developer-row');
+  assert.ok(developerRow.includes('广西啾啾科技团队') && developerRow.includes('联系作者'), '设置页应有开发者与联系作者');
   await sleep(300);
-  await shot(main, 'about-light');
+  await shot(main, 'settings-theme-developer-light');
 
   log('\n[e2e] 全部通过 ✔');
   log(`[e2e] 输出目录：${OUT_DIR}`);

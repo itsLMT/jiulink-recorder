@@ -34,6 +34,8 @@ export function presetOf(key: string): QualityPreset {
 }
 
 export interface Settings {
+  /** 界面主题：浅色 / 深色 */
+  theme: 'light' | 'dark';
   saveDir: string | null;
   format: OutputFormat;
   quality: QualityKey;
@@ -70,6 +72,7 @@ export interface Settings {
 }
 
 export const DEFAULT_SETTINGS: Settings = {
+  theme: 'light',
   saveDir: null,
   format: 'mp4',
   quality: '1080p60',

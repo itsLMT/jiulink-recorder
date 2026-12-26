@@ -1,9 +1,11 @@
-# 啾录屏 v1.1.1
+# 啾录屏 v1.1.2
 
 简洁、顺手的 Windows 桌面录屏工具。浅色界面，选好屏幕 / 窗口 / 区域，点一下就开始；录制时主窗口收成屏幕底部的一条小控制条，麦克风、摄像头画中画、暂停、停止随手可点。
 
 ## 功能一览
 
+- **联系作者**：左侧导航、设置页开发者栏都设有「联系作者」入口，点击弹出微信二维码，可扫码添加开发者微信（v1.1.2 新增）。
+- **浅色 / 深色主题**：在「设置 → 外观」里一键切换浅色或深色界面，立即生效并保存；关于页已移除，开发者信息与联系作者入口集中在设置页（v1.1.2 新增）。
 - **三种录制对象**：整屏、任意应用窗口、任意矩形区域。区域用鼠标一拖即选，松开鼠标立即回到主界面并显示裁切预览；成片分辨率跟随所选区域，超过画质上限时等比缩小。
 - **更高画质**：流畅 720P（6 Mbps）、高清 1080P（12 Mbps）、高清 1080P60（24 Mbps，默认）、超清 2K60（40 Mbps）、超清 4K60（60 Mbps）、原生画质（30 帧 / 24 Mbps）；原生 H.264 + AAC 的 MP4，或 VP9 + Opus 的 WebM；录完零转码快速封装。
 - **系统声音 + 麦克风**：Windows 回环采集电脑全部声音；麦克风与系统声音自动混音。录制中可随时用悬浮条（或自定义快捷键 / 托盘）一键开关麦克风，无需中断录制。
@@ -15,7 +17,7 @@
 - **最小化 / 后台录制**：录制中最小化主窗口、关闭主窗口到托盘、切到其他应用，录制都继续；托盘菜单与全局快捷键照常控制。`backgroundThrottling: false` + 定时器驱动合成，隐藏窗口下计时、画中画、区域裁切持续运行。
 - **录制时长无上限**：分片流式写入磁盘，内存占用恒定，一直录到你停止为止；停止时等尾块落盘再封装，断电前的已写分片也留在临时文件旁。
 - **素材库**：自动缩略图（区域 / 画中画取自实际合成画面）、时长、分辨率、帧率、体积、来源（屏幕 / 窗口 / 区域）、系统声音 / 麦克风标记；搜索、打开、所在文件夹、移入回收站；历史落盘，重启后仍在。
-- **浅色简洁界面**：白底卡片、中性灰文字、少量暖橙强调色；录制页一屏完成选择、画质、声音与画中画、开始；关于页只保留品牌与核心能力。
+- **浅色简洁界面**：白底卡片、中性灰文字、少量暖橙强调色；录制页一屏完成选择、画质、声音与画中画、开始；设置页提供浅色 / 深色主题切换、开发者信息与联系作者。
 
 ## 操作
 
@@ -33,7 +35,7 @@
 pnpm install
 pnpm build        # 构建主界面 / 悬浮条 / 区域框选页与主进程
 pnpm typecheck    # 严格类型检查
-pnpm dist:win     # NSIS 安装包 → release/JiuluRecorder-1.1.1-setup.exe
+pnpm dist:win     # NSIS 安装包 → release/JiuluRecorder-1.1.2-setup.exe
 ```
 
 开发调试：`node_modules/electron/dist/electron.exe .`
@@ -42,7 +44,7 @@ pnpm dist:win     # NSIS 安装包 → release/JiuluRecorder-1.1.1-setup.exe
 
 `node scripts/e2e/run-e2e.mjs`（先 `pnpm build`；校验用 `assets/bin/ffprobe.exe`；`JIUREC_E2E_DIR` 指定隔离目录）
 
-真实 Electron 窗口端到端验收（v1.1.1 实测全部通过）：
+真实 Electron 窗口端到端验收（v1.1.2 实测全部通过）：
 
 1. 1080P60 整屏 MP4 + 系统声音 + 摄像头画中画；悬浮条一键开麦（成片含麦克风标记）、隐藏 / 恢复画中画；悬浮条暂停计时冻结、继续、闲置约 4 秒自动淡化（透明度降到 0.26 以下）、点击条身空白处立即恢复不透明（1.0）、停止；`ffprobe`：h264 + aac、1920×1080、60/1 帧率、时长与记录吻合、暂停已扣除；抽帧确认画中画位于角落、悬浮条不在成片中。
 2. 区域录制：区域框选层全屏铺满，鼠标拖拽 600×450 → 界面预览与尺寸 → 成片 600×450 h264 + aac，素材卡片带「区域 · KKL · 600×450」与缩略图。
@@ -65,10 +67,10 @@ electron/preload.ts     contextBridge（window.jiurec）
 src/pages/RecordPage.tsx    采集、混音、麦克风开关、摄像头画中画、区域裁切合成、倒计时 / 定时、状态机
 src/pages/LibraryPage.tsx   素材库
 src/pages/SettingsPage.tsx  设置（自定义快捷键录制、倒计时 / 定时、声音与画中画）
-src/pages/AboutPage.tsx     关于（简洁版）
+src/components/ContactAuthor.tsx    联系作者（微信二维码弹窗）
 src/overlay.tsx / src/overlay.css    浅色悬浮控制条
 src/region.tsx / src/region.css     区域框选层
-src/styles.css                       浅色主界面样式
+src/styles.css                       浅色 / 深色主界面样式
 ```
 
 采集用 `session.setDisplayMediaRequestHandler` 返回 `desktopCapturer` 选中的桌面源，Windows 下 `audio: 'loopback'` 采集系统声音；麦克风始终先取流为静音，悬浮条按钮通过 `track.enabled` 实时开关；麦克风与系统声音在 `AudioContext` 混音后交给 `MediaRecorder`。摄像头画中画与区域录制用隐藏 `video → canvas` 逐帧合成（圆角小窗、投影、镜像、裁切、等比限幅），经 `canvas.captureStream` 送入编码器；普通整屏 / 窗口且无画中画时直通原始视频轨，零额外开销。悬浮条调用 `setContentProtection(true)`（WDA_EXCLUDEFROMCAPTURE），显示器上可见、采集画面里不可见。

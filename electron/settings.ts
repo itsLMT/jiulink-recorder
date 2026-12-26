@@ -40,6 +40,7 @@ export function patchSettings(base: Settings, raw: unknown): Settings {
   const p = raw as Record<string, unknown>;
   const next: Settings = { ...base };
 
+  if (p.theme === 'light' || p.theme === 'dark') next.theme = p.theme;
   if ('saveDir' in p) next.saveDir = typeof p.saveDir === 'string' && p.saveDir.trim() ? p.saveDir.trim().slice(0, 1024) : null;
   if (p.format === 'mp4' || p.format === 'webm') next.format = p.format;
   if (typeof p.quality === 'string' && QUALITY_PRESETS.some((q) => q.key === p.quality)) next.quality = p.quality as Settings['quality'];
